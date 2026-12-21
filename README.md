@@ -3,11 +3,7 @@
 <p align="center"><code>Windows</code>　<code>🔵 Standard V1.7.3</code>　<code>🟣 Pro V2.7.3</code>　<code>🟢 Offline</code></p>
 <p align="center">All Philippine Banks · Precision Printing · Offline Access · Bilingual Interface<br>全菲银行支持 · 精准套打 · 离线使用 · 中英双语</p>
 
-[软件下载](#downloads) · [应用截图](#screens) · [功能对比](#features) · [文件校验](#verification) · [安装说明](#installation) · [全部版本](https://github.com/NinefiveLabs/ChequePrintPH/releases)
-
-<br>
-
----
+[软件下载](#downloads) · [快速开始](#start) · [应用截图](#screens) · [功能对比](#features) · [文件校验](#verification) · [安装说明](#installation) · [全部版本](https://github.com/NinefiveLabs/ChequePrintPH/releases)
 
 <br>
 
@@ -28,6 +24,8 @@ Preview your cheque and fine-tune print alignment before printing.
 
 [Release notes / 更新日志](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.7.3) · [SHA-256 / 下载校验文件](https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.7.3/SHA256.V1.7.3.txt)
 
+<a name="checksum"></a>
+
 **SHA-256 Checksum / 文件校验值**
 
 ```text
@@ -35,8 +33,6 @@ Preview your cheque and fine-tune print alignment before printing.
 ```
 
 <br>
-
----
 
 ### 🟣 ChequePrintPH Pro · 专业版 `V2.7.3`
 
@@ -54,7 +50,22 @@ Pro includes all Standard features, custom fonts, independent text sizes and pre
 
 <br>
 
----
+<a name="start"></a>
+## 🖨️ Getting Started ｜ 快速开始
+
+| Step | English | 简体中文 |
+|---|---|---|
+| 01 | Download the installer | 下载安装包 |
+| 02 | [Verify the SHA-256 checksum](#verification) | [校验文件完整性](#verification) |
+| 03 | Install ChequePrintPH | 安装软件 |
+| 04 | Configure the cheque layout | 设置支票版式 |
+| 05 | Test on plain paper | 使用普通纸试打 |
+| 06 | Calibrate and print your cheque | 校准位置并打印支票 |
+
+> [!TIP]
+> Check alignment on plain paper before printing on a cheque.
+>
+> 首次打印前，请先用普通纸试打，确认位置准确后再放入正式支票。
 
 <br>
 
@@ -70,10 +81,6 @@ Pro includes all Standard features, custom fonts, independent text sizes and pre
 **简体中文 ｜ Chinese interface**
 
 ![支票套打简体中文界面](screenshots/zh-CN.png)
-
-<br>
-
----
 
 <br>
 
@@ -101,19 +108,11 @@ Pro includes all Standard features, custom fonts, independent text sizes and pre
 
 <br>
 
----
-
-<br>
-
 ## 🏦 Bank Compatibility ｜ 银行兼容性
 
 ChequePrintPH supports cheques from all Philippine banks. Adjust the layout and calibrate each print position to match your cheque.
 
 支持全菲律宾银行支票套打，可根据支票版式灵活调整打印位置并进行精准校准。
-
-<br>
-
----
 
 <br>
 
@@ -128,20 +127,14 @@ For Standard V1.7.3, open PowerShell in the download folder and run the followin
 Get-FileHash .\ChequePrintPH-Setup-V1.7.3.exe -Algorithm SHA256
 ```
 
-**Expected SHA-256 / 标准版预期校验值**
+Compare the result with the [Standard SHA-256](#checksum) in Downloads.
 
-```text
-6cd4533373e68b00f13957d626cf67c368fa16fab66a0609d20f9d7c5385f661
-```
+请与下载区的[标准版 SHA-256 校验值](#checksum)逐位核对。
 
 > [!IMPORTANT]
 > For Pro, use the file name and checksum supplied by the publisher. If the hashes differ, do not run the installer.
 >
 > 专业版请使用发布者提供的文件名和校验值。如校验值不一致，请勿运行安装包。
-
-<br>
-
----
 
 <br>
 
@@ -179,32 +172,6 @@ Select **Yes** only if the prompt is for the installer you verified and you inte
 > A matching hash confirms file integrity. It cannot guarantee software safety.
 >
 > 校验一致可确认文件与发布版本相符，但不能单独保证软件安全。
-
-<br>
-
----
-
-<br>
-
-## 🖨️ Getting Started ｜ 快速开始
-
-| Step | English | 简体中文 |
-|---|---|---|
-| 01 | Download the installer | 下载安装包 |
-| 02 | Verify the SHA-256 checksum | 校验文件完整性 |
-| 03 | Install ChequePrintPH | 安装软件 |
-| 04 | Configure the cheque layout | 设置支票版式 |
-| 05 | Test on plain paper | 使用普通纸试打 |
-| 06 | Calibrate and print your cheque | 校准位置并打印支票 |
-
-> [!TIP]
-> Check alignment on plain paper before printing on a cheque.
->
-> 首次打印前，请先用普通纸试打，确认位置准确后再放入正式支票。
-
-<br>
-
----
 
 <br>
 
