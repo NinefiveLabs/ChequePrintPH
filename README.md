@@ -10,6 +10,12 @@
 
 [软件下载](#downloads) · [应用截图](#screens) · [功能对比](#features) · [文件校验](#verification) · [安装说明](#installation) · [全部版本](https://github.com/NinefiveLabs/ChequePrintPH/releases)
 
+<br>
+
+---
+
+<br>
+
 <a name="downloads"></a>
 ## 📦 Downloads ｜ 软件下载
 
@@ -55,6 +61,8 @@ Pro includes all Standard features, custom fonts, independent text sizes and pre
 
 ---
 
+<br>
+
 <a name="screens"></a>
 ## Screenshots ｜ 应用截图
 
@@ -62,9 +70,17 @@ Pro includes all Standard features, custom fonts, independent text sizes and pre
 
 ![ChequePrintPH in English](screenshots/en.png)
 
+<br>
+
 **简体中文 ｜ Chinese interface**
 
 ![支票套打简体中文界面](screenshots/zh-CN.png)
+
+<br>
+
+---
+
+<br>
 
 <a name="features"></a>
 ## ✨ Features ｜ 功能对比
@@ -88,11 +104,23 @@ Pro includes all Standard features, custom fonts, independent text sizes and pre
 | Individual font sizes / 独立字号设置 | — | ✅ |
 | Security prefixes and suffixes / 防篡改前后缀 | — | ✅ |
 
+<br>
+
+---
+
+<br>
+
 ## 🏦 Bank Compatibility ｜ 银行兼容性
 
 ChequePrintPH supports cheques from all Philippine banks. Adjust the layout and calibrate each print position to match your cheque.
 
 支持全菲律宾银行支票套打，可根据支票版式灵活调整打印位置并进行精准校准。
+
+<br>
+
+---
+
+<br>
 
 <a name="verification"></a>
 ## 🛡️ File Verification ｜ 文件校验
@@ -116,6 +144,12 @@ Get-FileHash .\ChequePrintPH-Setup-V1.7.3.exe -Algorithm SHA256
 >
 > 专业版请使用发布者提供的文件名和校验值。如校验值不一致，请勿运行安装包。
 
+<br>
+
+---
+
+<br>
+
 <a name="installation"></a>
 ## 🔐 Windows Security Notice ｜ Windows 安全提示
 
@@ -129,6 +163,8 @@ Windows 可能显示 **“Windows 已保护你的电脑”** 和“发布者未�
 |---|---|---|
 | 01 | Select **More info** to check the file name. | 点击 **更多信息**，核对文件名。 |
 | 02 | If you choose to proceed, select **Run anyway** if available. | 确认继续安装后，如有 **仍要运行** 选项，可点击该按钮。 |
+
+<br>
 
 ### User Account Control (UAC) ｜ 用户账户控制
 
@@ -149,6 +185,12 @@ Select **Yes** only if the prompt is for the installer you verified and you inte
 >
 > 校验一致可确认文件与发布版本相符，但不能单独保证软件安全。
 
+<br>
+
+---
+
+<br>
+
 ## 🖨️ Getting Started ｜ 快速开始
 
 | Step | English | 简体中文 |
@@ -164,6 +206,12 @@ Select **Yes** only if the prompt is for the installer you verified and you inte
 > Check alignment on plain paper before printing on a cheque.
 >
 > 首次打印前，请先用普通纸试打，确认位置准确后再放入正式支票。
+
+<br>
+
+---
+
+<br>
 
 ## 📋 Release History ｜ 版本记录
 
