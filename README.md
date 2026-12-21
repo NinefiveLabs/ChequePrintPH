@@ -1,11 +1,6 @@
 <h1 align="center">ChequePrintPH</h1>
 <p align="center"><b>Professional Cheque Printing Software for the Philippines</b><br>菲律宾专业支票套打软件</p>
-<p align="center">
-<a><img alt="Windows" src="https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square"></a>
-<a><img alt="Standard" src="https://img.shields.io/badge/Standard-V1.7.3-2563EB?style=flat-square"></a>
-<a><img alt="Pro" src="https://img.shields.io/badge/Pro-V2.7.3-9333EA?style=flat-square"></a>
-<a><img alt="Offline" src="https://img.shields.io/badge/Offline-Supported-16A34A?style=flat-square"></a>
-</p>
+<p align="center"><code>Windows</code>　<code>🔵 Standard V1.7.3</code>　<code>🟣 Pro V2.7.3</code>　<code>🟢 Offline</code></p>
 <p align="center">All Philippine Banks · Precision Printing · Offline Access · Bilingual Interface<br>全菲银行支持 · 精准套打 · 离线使用 · 中英双语</p>
 
 [软件下载](#downloads) · [应用截图](#screens) · [功能对比](#features) · [文件校验](#verification) · [安装说明](#installation) · [全部版本](https://github.com/NinefiveLabs/ChequePrintPH/releases)
