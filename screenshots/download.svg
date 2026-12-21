@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="76" viewBox="0 0 440 76">
+<rect width="440" height="76" rx="12" fill="#1558cf"/>
+<path d="M42 21v23m-10-10 10 10 10-10M26 46v8h32v-8" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="white" font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif" font-weight="600" font-size="21"><text x="80" y="45">Download for Windows</text><text x="327" y="45">立即下载</text></g>
+<path stroke="#ffffff" stroke-opacity=".45" d="M310 22v32"/></svg>

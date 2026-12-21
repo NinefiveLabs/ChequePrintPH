@@ -8,7 +8,52 @@
 </p>
 <p align="center">All Philippine Banks · Precision Printing · Offline Access · Bilingual Interface<br>全菲银行支持 · 精准套打 · 离线使用 · 中英双语</p>
 
-[截图](#screens) · [软件下载](#downloads) · [功能对比](#features) · [文件校验](#verification) · [安装说明](#installation) · [全部版本](https://github.com/NinefiveLabs/ChequePrintPH/releases)
+[软件下载](#downloads) · [应用截图](#screens) · [功能对比](#features) · [文件校验](#verification) · [安装说明](#installation) · [全部版本](https://github.com/NinefiveLabs/ChequePrintPH/releases)
+
+<a name="downloads"></a>
+## 📦 Downloads ｜ 软件下载
+
+Windows · English / 简体中文 · Offline / 离线使用
+
+### 🔵 ChequePrintPH Standard · 标准版 `V1.7.3`
+
+Preview your cheque and fine-tune print alignment before printing.
+
+适用于日常支票打印，支持精准套打、打印预览及位置校准。
+
+[![Download for Windows / 立即下载](screenshots/download.svg)](https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.7.3/ChequePrintPH-Setup-V1.7.3.exe)
+
+`ChequePrintPH-Setup-V1.7.3.exe` · 309.5 KiB
+
+[Release notes / 更新日志](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.7.3) · [SHA-256 / 下载校验文件](https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.7.3/SHA256.V1.7.3.txt)
+
+**SHA-256 Checksum / 文件校验值**
+
+```text
+6cd4533373e68b00f13957d626cf67c368fa16fab66a0609d20f9d7c5385f661
+```
+
+<br>
+
+---
+
+### 🟣 ChequePrintPH Pro · 专业版 `V2.7.3`
+
+Pro includes all Standard features, custom fonts, independent text sizes and prefixes and suffixes to help deter alterations.
+
+包含标准版全部功能，可自定义字体、独立调整各字段字号，并设置防篡改前后缀。
+
+> **Private download / 专属下载**
+>
+> Contact the publisher for the Pro installer and its SHA-256 checksum.
+>
+> 请联系发布者获取专业版安装包及对应的 SHA-256 校验值。
+
+[Release notes / 更新日志 →](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.3)
+
+<br>
+
+---
 
 <a name="screens"></a>
 ## Screenshots ｜ 应用截图
@@ -20,55 +65,6 @@
 **简体中文 ｜ Chinese interface**
 
 ![支票套打简体中文界面](screenshots/zh-CN.png)
-
-<a name="downloads"></a>
-## 📦 Downloads ｜ 软件下载
-
-### 🔵 ChequePrintPH Standard · 标准版 `V1.7.3`
-
-Preview your cheque and fine-tune print alignment before printing.
-
-适用于日常支票打印，支持精准套打、打印预览及位置校准。
-
-| File information / 文件信息 | Details / 详情 |
-|---|---|
-| File name / 文件名称 | `ChequePrintPH-Setup-V1.7.3.exe` |
-| File size / 文件大小 | 309.5 KiB |
-| Platform / 运行平台 | Windows |
-| Language / 界面语言 | English / 简体中文 |
-| Operation / 运行方式 | Offline / 离线使用 |
-
-<p align="center"><a href="https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.7.3/ChequePrintPH-Setup-V1.7.3.exe"><img alt="Download for Windows / 立即下载" src="https://img.shields.io/badge/Download_for_Windows-立即下载-2563EB?style=for-the-badge"></a></p>
-
-[Release notes / 更新日志](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.7.3) · [SHA-256 / 下载校验文件](https://github.com/NinefiveLabs/ChequePrintPH/releases/download/standard-v1.7.3/SHA256.V1.7.3.txt)
-
-**SHA-256 Checksum / 文件校验值**
-
-```text
-6cd4533373e68b00f13957d626cf67c368fa16fab66a0609d20f9d7c5385f661
-```
-
-### 🟣 ChequePrintPH Pro · 专业版 `V2.7.3`
-
-Pro includes all Standard features, custom fonts, independent text sizes and prefixes and suffixes to help deter alterations.
-
-包含标准版全部功能，可自定义字体、独立调整各字段字号，并设置防篡改前后缀。
-
-| Edition information / 版本信息 | Details / 详情 |
-|---|---|
-| Edition / 版本 | Pro / 专业版 |
-| Platform / 运行平台 | Windows |
-| Language / 界面语言 | English / 简体中文 |
-| Operation / 运行方式 | Offline / 离线使用 |
-| Distribution / 获取方式 | Private download / 专属下载 |
-
-> **Private download / 专属下载**
->
-> Contact the publisher for the Pro installer and its SHA-256 checksum.
->
-> 请联系发布者获取专业版安装包及对应的 SHA-256 校验值。
-
-[Release notes / 更新日志 →](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.3)
 
 <a name="features"></a>
 ## ✨ Features ｜ 功能对比
