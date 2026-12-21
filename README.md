@@ -10,7 +10,9 @@
 <a name="downloads"></a>
 ## 📦 Downloads ｜ 软件下载
 
-Windows · English / 简体中文 · Offline / 离线使用
+ChequePrintPH supports offline check printing on Windows for all Philippine banks. Choose English or Simplified Chinese, preview each cheque and adjust the print positions before printing.
+
+ChequePrintPH 支持全菲律宾银行支票套打，可在 Windows 上离线使用。界面支持英文和简体中文，打印前可预览支票并校准各字段的位置。
 
 ### 🔵 ChequePrintPH Standard · 标准版 `V1.7.3`
 
