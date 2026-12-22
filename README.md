@@ -3,6 +3,8 @@
 <p align="center"><code>Windows</code>　<code>🔵 Standard V1.7.3</code>　<code>🟣 Pro V2.7.3</code>　<code>🟢 Offline</code></p>
 <p align="center">All Philippine Banks · Precision Printing · Offline Access · Bilingual Interface<br>全菲银行支持 · 精准套打 · 离线使用 · 中英双语</p>
 
+[English website](https://ninefivelabs.github.io/ChequePrintPH/) · [中文官网](https://ninefivelabs.github.io/ChequePrintPH/zh/)
+
 [软件下载](#downloads) · [快速开始](#start) · [应用截图](#screens) · [功能对比](#features) · [文件校验](#verification) · [安装说明](#installation) · [全部版本](https://github.com/NinefiveLabs/ChequePrintPH/releases)
 
 <br>
