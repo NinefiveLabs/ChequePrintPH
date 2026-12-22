@@ -1,20 +1,22 @@
 <h1 align="center">ChequePrintPH</h1>
 <p align="center"><b>Professional Cheque Printing Software for the Philippines</b><br>菲律宾专业支票套打软件</p>
 <p align="center"><code>Windows</code>　<code>🔵 Standard V1.7.5</code>　<code>🟣 Pro V2.7.5</code>　<code>🟢 Offline</code></p>
-<p align="center">All Philippine Banks · Precision Printing · Offline Access · Bilingual Interface<br>全菲银行支持 · 精准套打 · 离线使用 · 中英双语</p>
+<p align="center">Philippine Bank Layouts · Print Calibration · Offline Access · Bilingual Interface<br>菲律宾银行版式 · 打印校准 · 离线使用 · 中英双语</p>
 
 [English website](https://ninefivelabs.github.io/ChequePrintPH/) · [中文官网](https://ninefivelabs.github.io/ChequePrintPH/zh/)
 
-[软件下载](#downloads) · [快速开始](#start) · [应用截图](#screens) · [功能对比](#features) · [文件校验](#verification) · [安装说明](#installation) · [全部版本](https://github.com/NinefiveLabs/ChequePrintPH/releases)
+[Downloads](#downloads) · [Getting started](#start) · [Screenshots](#screens) · [Features](#features) · [File verification](#verification) · [Windows security](#installation) · [All releases](https://github.com/NinefiveLabs/ChequePrintPH/releases)
+
+[软件下载](#downloads) · [快速开始](#start) · [应用截图](#screens) · [功能对比](#features) · [文件校验](#verification) · [Windows 安全提示](#installation) · [全部版本](https://github.com/NinefiveLabs/ChequePrintPH/releases)
 
 <br>
 
 <a name="downloads"></a>
 ## 📦 Downloads ｜ 软件下载
 
-ChequePrintPH supports offline check printing on Windows for all Philippine banks. Choose English or Simplified Chinese, preview each cheque and adjust the print positions before printing.
+Print Philippine cheques offline on Windows. Choose your edition below, then verify its installer before you run it.
 
-ChequePrintPH 支持全菲律宾银行支票套打，可在 Windows 上离线使用。界面支持英文和简体中文，打印前可预览支票并校准各字段的位置。
+ChequePrintPH 支持在 Windows 上离线套打菲律宾支票。请先选择版本，下载后核对对应的安装包。
 
 ### 🔵 ChequePrintPH Standard · 标准版 `V1.7.5`
 
@@ -30,7 +32,7 @@ Preview your cheque and fine-tune print alignment before printing.
 
 <a name="checksum"></a>
 
-**SHA-256 Checksum / 文件校验值**
+**Standard SHA-256 / 标准版文件校验值**
 
 ```text
 d6c8f00f77b45a9ed6b102ffa1b67971f4b1f43a5d8bc2daff1e417c9b2e5fcc
@@ -38,17 +40,19 @@ d6c8f00f77b45a9ed6b102ffa1b67971f4b1f43a5d8bc2daff1e417c9b2e5fcc
 
 <br>
 
+---
+
 ### 🟣 ChequePrintPH Pro · 专业版 `V2.7.5`
 
 Pro includes all Standard features, custom fonts, independent text sizes and prefixes and suffixes to help deter alterations.
 
 包含标准版全部功能，可自定义字体、独立调整各字段字号，并设置防篡改前后缀。
 
-> **Private download / 专属下载**
+> **Private download / 私下获取**
 >
-> Contact the publisher privately for the Pro installer.
+> Contact the publisher for the Pro installer. The public release page contains notes only.
 >
-> 请私下联系发布者获取专业版安装包。
+> 请私下联系发布者获取专业版安装包。公开发布页仅提供更新说明。
 
 [Release notes / 更新日志 →](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.5)
 
@@ -67,17 +71,17 @@ ec32782dcf656b759275ea3d0d6e63d74ad906a6ef4ad0a8819473a078a3b722
 
 | Step | English | 简体中文 |
 |---|---|---|
-| 01 | Download the installer | 下载安装包 |
+| 01 | [Choose an edition](#downloads) and get its installer | [选择版本](#downloads)并获取安装包 |
 | 02 | [Verify the SHA-256 checksum](#verification) | [校验文件完整性](#verification) |
 | 03 | Install ChequePrintPH | 安装软件 |
-| 04 | Configure the cheque layout | 设置支票版式 |
+| 04 | Select your bank, printer and paper size | 选择银行、打印机和纸张大小 |
 | 05 | Test on plain paper | 使用普通纸试打 |
 | 06 | Calibrate and print your cheque | 校准位置并打印支票 |
 
 > [!TIP]
-> Check alignment on plain paper before printing on a cheque.
+> Place the test print over a cheque and hold both up to the light. Check the date, payee and both amounts.
 >
-> 首次打印前，请先用普通纸试打，确认位置准确后再放入正式支票。
+> 将普通纸试打样张叠在支票上，对光检查日期、收款人、数字金额和英文金额是否对齐。
 
 <br>
 
@@ -101,7 +105,7 @@ ec32782dcf656b759275ea3d0d6e63d74ad906a6ef4ad0a8819473a078a3b722
 
 | Features / 功能 | Standard 标准版 | Pro 专业版 |
 |---|:---:|:---:|
-| All Philippine banks / 支持全菲银行 | ✅ | ✅ |
+| Bank-specific and generic layouts / 银行专用版式与通用版式 | ✅ | ✅ |
 | Cheque printing / 支票套打 | ✅ | ✅ |
 | Print preview / 打印预览 | ✅ | ✅ |
 | Alignment calibration / 打印位置校准 | ✅ | ✅ |
@@ -122,46 +126,49 @@ ec32782dcf656b759275ea3d0d6e63d74ad906a6ef4ad0a8819473a078a3b722
 
 ## 🏦 Bank Compatibility ｜ 银行兼容性
 
-ChequePrintPH supports cheques from all Philippine banks. Adjust the layout and calibrate each print position to match your cheque.
+AUB, BDO, EastWest, PNB, PSBank and Security Bank each have a calibrated layout. Other banks use the generic layout. Check alignment again when you change the cheque format or printer.
 
-支持全菲律宾银行支票套打，可根据支票版式灵活调整打印位置并进行精准校准。
+AUB、BDO、EastWest、PNB、PSBank 和 Security Bank 各有独立校准版式，其他银行使用通用版式。更换支票样式或打印机后，请重新核对打印位置。
 
 <br>
 
 <a name="verification"></a>
 ## 🛡️ File Verification ｜ 文件校验
 
-For Standard V1.7.5, open PowerShell in the download folder and run the following command.
+Open PowerShell in the folder containing the installer. Run **only the command for your edition**. Compare all 64 characters of the hash. Uppercase and lowercase letters are equivalent.
 
-标准版 V1.7.5 用户请在下载目录打开 PowerShell，运行以下命令。
+在安装包所在文件夹打开 PowerShell，**只运行对应版本的命令**。请核对全部 64 位字符，字母大小写不影响结果。
 
-```powershell
-Get-FileHash .\ChequePrintPH-Setup-V1.7.5.exe -Algorithm SHA256
-```
-
-Compare the result with the [Standard SHA-256](#checksum) in Downloads.
-
-请与下载区的[标准版 SHA-256 校验值](#checksum)逐位核对。
-
-For Pro, run the command below and compare the result with the [Pro SHA-256](#pro-checksum).
-
-专业版用户请运行以下命令，与[专业版 SHA-256 校验值](#pro-checksum)逐位核对。
+### 🔵 Standard V1.7.5 ｜ 标准版
 
 ```powershell
-Get-FileHash .\ChequePrintPH-Pro-V2.7.5.exe -Algorithm SHA256
+(Get-FileHash -LiteralPath ".\ChequePrintPH-Setup-V1.7.5.exe" -Algorithm SHA256).Hash
 ```
 
 > [!IMPORTANT]
-> If the hashes differ, do not run the installer.
+> Compare with the [Standard SHA-256](#checksum). **If it differs, do not run the Standard installer.**
 >
-> 如校验值不一致，请勿运行安装包。
+> 请核对[标准版 SHA-256](#checksum)。**如不一致，请勿运行标准版安装包。**
+
+---
+
+### 🟣 Pro V2.7.5 ｜ 专业版
+
+```powershell
+(Get-FileHash -LiteralPath ".\ChequePrintPH-Pro-V2.7.5.exe" -Algorithm SHA256).Hash
+```
+
+> [!IMPORTANT]
+> Compare with the [Pro SHA-256](#pro-checksum). **If it differs, do not run the Pro installer.**
+>
+> 请核对[专业版 SHA-256](#pro-checksum)。**如不一致，请勿运行专业版安装包。**
 
 <br>
 
 <a name="installation"></a>
 ## 🔐 Windows Security Notice ｜ Windows 安全提示
 
-### Microsoft Defender SmartScreen
+### Microsoft Defender SmartScreen ｜ 应用安全提醒
 
 Windows may show **Windows protected your PC** and list the publisher as unknown. Continue only if you trust the publisher, obtained the installer from the official source and verified its SHA-256.
 
@@ -172,13 +179,13 @@ Windows 可能显示 **“Windows 已保护你的电脑”** 和“发布者未�
 | 01 | Select **More info** to check the file name. | 点击 **更多信息**，核对文件名。 |
 | 02 | If you choose to proceed, select **Run anyway** if available. | 确认继续安装后，如有 **仍要运行** 选项，可点击该按钮。 |
 
-<br>
+---
 
 ### User Account Control (UAC) ｜ 用户账户控制
 
-Windows may request administrator permission during installation.
+The installer normally runs under your Windows account. Windows may request administrator permission when removing an older MSI installation.
 
-安装过程中，Windows 可能弹出用户账户控制窗口，请求管理员权限。
+通常可用当前 Windows 账户安装。迁移旧版 MSI 时，Windows 可能请求管理员权限以卸载旧版。
 
 > Do you want to allow this app to make changes to your device?
 >
@@ -195,7 +202,7 @@ Select **Yes** only if the prompt is for the installer you verified and you inte
 
 <br>
 
-## 📋 Release History ｜ 版本记录
+## 📋 Current Releases ｜ 当前版本
 
 | Edition / 版本 | Version / 版本号 | Release notes / 更新日志 |
 |---|:---:|:---:|
