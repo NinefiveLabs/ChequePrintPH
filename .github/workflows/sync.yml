@@ -1,0 +1,56 @@
+name: Sync releases
+on:
+  release:
+    types: [published, released, edited, deleted]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: sync-chequeprintph
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/checkout@v5
+        with:
+          ref: gh-pages
+          path: site
+      - name: Verify and render both editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          node .github/sync.mjs "$RUNNER_TEMP/releases.json" site
+      - name: Publish documentation and request a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export GIT_AUTHOR_NAME='github-actions[bot]' GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          git add README.md
+          git -C site add index.html zh/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync release information in README"
+            git push origin HEAD:main
+          fi
+          if ! git -C site diff --cached --quiet; then
+            git -C site commit -m "Update bilingual release downloads"
+            git -C site push origin HEAD:gh-pages
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for i in {1..45}; do
+            if curl -fsS "https://ninefivelabs.github.io/ChequePrintPH/?build=$GITHUB_RUN_ID-$i" | cmp -s - site/index.html &&
+               curl -fsS "https://ninefivelabs.github.io/ChequePrintPH/zh/?build=$GITHUB_RUN_ID-$i" | cmp -s - site/zh/index.html; then
+              echo "Both live pages match gh-pages."
+              exit 0
+            fi
+            sleep 6
+          done
+          exit 1
