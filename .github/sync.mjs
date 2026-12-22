@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 
 const base='https://github.com/NinefiveLabs/ChequePrintPH/releases/';
 const version=/^([0-9]+)\.([0-9]+)\.([0-9]+)$/;
-function latest(list,edition) {
+export function latest(list,edition) {
   const stable=list.filter(r=>!r.draft && !r.prerelease && r.tag_name.startsWith(edition+'-v'))
     .map(r=>({...r,v:r.tag_name.slice(edition.length+2)})).filter(r=>version.test(r.v));
   assert(stable.length,'Missing stable '+edition);
@@ -29,8 +29,7 @@ export function proDigest(release, stored=''){
     'Missing or conflicting SHA-256 for '+release.tag_name);
   return values[0];
 }
-export function prepare(list,fetchAsset=download){
-  const s=latest(list,'standard'), p=latest(list,'pro');
+export function checkStandard(s,fetchAsset=download){
   const exe=asset(s,'ChequePrintPH-Setup-V'+s.v+'.exe'), txt=asset(s,'SHA256.V'+s.v+'.txt');
   const bytes=fetchAsset(exe), notes=fetchAsset(txt);
   assert.equal(bytes.length,exe.size);
@@ -39,12 +38,22 @@ export function prepare(list,fetchAsset=download){
   if(txt.digest) assert.equal(txt.digest,'sha256:'+createHash('sha256').update(notes).digest('hex'));
   const checks=notes.toString().toLowerCase().match(/\b[a-f0-9]{64}\b/g);
   assert.deepEqual(checks,[hash],'SHA-256 mismatch');
+  return {std:s.v,size:(exe.size/1024).toFixed(1)+' KiB',hash};
+}
+export function checkPro(p){
+  assert(p.assets.length===0,'Pro must stay private');
+  assert(p.body?.trim(),'Missing Pro release notes');
   let stored='';
   try { stored=readFileSync('.github/pro-sha256/V'+p.v+'.txt','utf8'); }
   catch(e){if(e.code!=='ENOENT')throw e;}
   const proHash=proDigest(p,stored);
-  assert.notEqual(hash,proHash,'The installers must have distinct hashes');
-  return {std:s.v,pro:p.v,proHash,size:(exe.size/1024).toFixed(1)+' KiB',hash};
+  return {pro:p.v,proHash};
+}
+export function prepare(list,fetchAsset=download){
+  const standard=checkStandard(latest(list,'standard'),fetchAsset);
+  const pro=checkPro(latest(list,'pro'));
+  assert.notEqual(standard.hash,pro.proHash,'The installers must have distinct hashes');
+  return {...standard,...pro};
 }
 export function render(input,{std,pro,size,hash,proHash}){
   let out=input.replace(/(standard-v|Setup-V|SHA256\.V|Standard V|标准版 V|"softwareVersion":")\d+\.\d+\.\d+/g,(_,prefix)=>prefix+std)
@@ -80,7 +89,7 @@ export function ensureStandardLatest(releases, verifiedVersion, api) {
   }
   return standard.tag_name;
 }
-function releaseApi(resource,body){
+export function releaseApi(resource,body){
   const args=['api','repos/NinefiveLabs/ChequePrintPH/releases/'+resource];
   if(body) args.push('--method','PATCH','--input','-');
   return JSON.parse(execFileSync('gh',args,{input:JSON.stringify(body),encoding:'utf8'}));
