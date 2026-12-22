@@ -48,11 +48,11 @@ Pro includes all Standard features, custom fonts, independent text sizes and pre
 
 包含标准版全部功能，可自定义字体、独立调整各字段字号，并设置防篡改前后缀。
 
-> **Private download / 私下获取**
+> **[Download Pro / 下载专业版](https://github.com/NinefiveLabsPro/ChequePrintPH-Pro/releases/latest)**
 >
-> Contact the publisher for the Pro installer. The public release page contains notes only.
+> **Authorized users only.** Sign in with your authorized GitHub account. To request access, contact the publisher privately.
 >
-> 请私下联系发布者获取专业版安装包。公开发布页仅提供更新说明。
+> **仅限已授权用户下载。** 请使用已获授权的 GitHub 账号登录。如需申请权限，请私下联系发布者。
 
 [Release notes / 更新日志 →](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.5)
 
