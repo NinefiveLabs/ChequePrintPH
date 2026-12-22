@@ -1,7 +1,7 @@
 name: Sync releases
 on:
   release:
-    types: [published, released, edited, deleted]
+    types: [published, released, edited, deleted, unpublished]
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,12 +21,13 @@ jobs:
         with:
           ref: gh-pages
           path: site
-      - name: Verify and render both editions
+      - name: Verify releases, pin Latest to Standard and render both editions
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
-          node .github/sync.mjs "$RUNNER_TEMP/releases.json" site
+          node .github/latest.test.mjs
+          node .github/sync.mjs "$RUNNER_TEMP/releases.json" site --standard-latest
       - name: Publish documentation and request a Pages build
         env:
           GH_TOKEN: ${{ github.token }}

@@ -43,8 +43,27 @@ export function render(input,{std,pro,size,hash}){
   assert(out.includes(hash) && out.includes(size));
   return out;
 }
+export function ensureStandardLatest(releases, verifiedVersion, api) {
+  const standard=latest(releases,'standard');
+  assert.equal(standard.v,verifiedVersion);
+  assert(Number.isSafeInteger(standard.id) && standard.id>0);
+  if(api('latest').id!==standard.id){
+    api(String(standard.id),{make_latest:'true'});
+    assert.equal(api('latest').id,standard.id,'Latest did not update');
+  }
+  return standard.tag_name;
+}
+function releaseApi(resource,body){
+  const args=['api','repos/NinefiveLabs/ChequePrintPH/releases/'+resource];
+  if(body) args.push('--method','PATCH','--input','-');
+  return JSON.parse(execFileSync('gh',args,{input:JSON.stringify(body),encoding:'utf8'}));
+}
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
-  const data=prepare(JSON.parse(readFileSync(process.argv[2])).flat());
+  const releases=JSON.parse(readFileSync(process.argv[2])).flat();
+  const data=prepare(releases);
+  if(process.argv[4]==='--standard-latest'){
+    console.log('Verified Latest:',ensureStandardLatest(releases,data.std,releaseApi));
+  }
   const site=process.argv[3];
   const changes=['README.md',site+'/index.html',site+'/zh/index.html'].map(path=>{
     const before=readFileSync(path,'utf8');
