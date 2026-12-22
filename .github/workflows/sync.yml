@@ -2,6 +2,9 @@ name: Sync releases
 on:
   release:
     types: [published, released, edited, deleted, unpublished]
+  push:
+    branches: [main]
+    paths: ['.github/pro-sha256/**', '.github/sync.mjs']
   workflow_dispatch:
 permissions:
   contents: write

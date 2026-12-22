@@ -46,11 +46,19 @@ Pro includes all Standard features, custom fonts, independent text sizes and pre
 
 > **Private download / 专属下载**
 >
-> Contact the publisher for the Pro installer and its SHA-256 checksum.
+> Contact the publisher privately for the Pro installer.
 >
-> 请联系发布者获取专业版安装包及对应的 SHA-256 校验值。
+> 请私下联系发布者获取专业版安装包。
 
 [Release notes / 更新日志 →](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.5)
+
+<a name="pro-checksum"></a>
+
+**Pro SHA-256 / 专业版文件校验值**
+
+```text
+ec32782dcf656b759275ea3d0d6e63d74ad906a6ef4ad0a8819473a078a3b722
+```
 
 <br>
 
@@ -135,10 +143,18 @@ Compare the result with the [Standard SHA-256](#checksum) in Downloads.
 
 请与下载区的[标准版 SHA-256 校验值](#checksum)逐位核对。
 
+For Pro, run the command below and compare the result with the [Pro SHA-256](#pro-checksum).
+
+专业版用户请运行以下命令，与[专业版 SHA-256 校验值](#pro-checksum)逐位核对。
+
+```powershell
+Get-FileHash .\ChequePrintPH-Pro-V2.7.5.exe -Algorithm SHA256
+```
+
 > [!IMPORTANT]
-> For Pro, use the file name and checksum supplied by the publisher. If the hashes differ, do not run the installer.
+> If the hashes differ, do not run the installer.
 >
-> 专业版请使用发布者提供的文件名和校验值。如校验值不一致，请勿运行安装包。
+> 如校验值不一致，请勿运行安装包。
 
 <br>
 

@@ -20,6 +20,15 @@ function asset(r,name){
 function download(a){
   return execFileSync('gh',['api','repos/NinefiveLabs/ChequePrintPH/releases/assets/'+a.id,'-H','Accept: application/octet-stream'],{maxBuffer:256*1024*1024});
 }
+// The private executable stays off GitHub. Supply its digest in the public
+// Pro release body, or commit only the digest in .github/pro-sha256/Vx.y.z.txt.
+export function proDigest(release, stored=''){
+  const matches=[...(release.body||'').matchAll(/^\s*(?:Pro\s+)?SHA-?256\s*[:=]\s*`?([a-f0-9]{64})`?\s*$/gim)];
+  const values=[stored.trim(), ...matches.map(m=>m[1])].filter(Boolean).map(x=>x.toLowerCase());
+  assert(values.length && values.every(v=>/^[a-f0-9]{64}$/.test(v) && v===values[0]),
+    'Missing or conflicting SHA-256 for '+release.tag_name);
+  return values[0];
+}
 export function prepare(list,fetchAsset=download){
   const s=latest(list,'standard'), p=latest(list,'pro');
   const exe=asset(s,'ChequePrintPH-Setup-V'+s.v+'.exe'), txt=asset(s,'SHA256.V'+s.v+'.txt');
@@ -30,13 +39,31 @@ export function prepare(list,fetchAsset=download){
   if(txt.digest) assert.equal(txt.digest,'sha256:'+createHash('sha256').update(notes).digest('hex'));
   const checks=notes.toString().toLowerCase().match(/\b[a-f0-9]{64}\b/g);
   assert.deepEqual(checks,[hash],'SHA-256 mismatch');
-  return {std:s.v,pro:p.v,size:(exe.size/1024).toFixed(1)+' KiB',hash};
+  let stored='';
+  try { stored=readFileSync('.github/pro-sha256/V'+p.v+'.txt','utf8'); }
+  catch(e){if(e.code!=='ENOENT')throw e;}
+  const proHash=proDigest(p,stored);
+  assert.notEqual(hash,proHash,'The installers must have distinct hashes');
+  return {std:s.v,pro:p.v,proHash,size:(exe.size/1024).toFixed(1)+' KiB',hash};
 }
-export function render(input,{std,pro,size,hash}){
+export function render(input,{std,pro,size,hash,proHash}){
   let out=input.replace(/(standard-v|Setup-V|SHA256\.V|Standard V|标准版 V|"softwareVersion":")\d+\.\d+\.\d+/g,(_,prefix)=>prefix+std)
-    .replace(/(pro-v|Pro V)\d+\.\d+\.\d+/g,(_,prefix)=>prefix+pro)
+    .replace(/(pro-v|Pro V|ChequePrintPH-Pro-V)\d+\.\d+\.\d+/g,(_,prefix)=>prefix+pro)
     .replace(/((?:Standard|Pro)[^\n<>]{0,20}(?:<em>|[|] |\x60)V)\d+\.\d+\.\d+/g,(_,prefix)=>prefix+(prefix.startsWith('Pro')?pro:std))
-    .replace(/\b\d+(?:\.\d+)? KiB/g,size).replace(/\b[a-f0-9]{64}\b/gi,hash);
+    .replace(/\b\d+(?:\.\d+)? KiB/g,size);
+  for(const [section,digest] of [['verify',hash],['verify-pro',proHash]]){
+    const anchor=section==='verify'?'checksum':'pro-checksum';
+    const marker=out.includes('<a name="'+anchor+'"></a>')?'<a name="'+anchor+'"></a>':'<details open id="'+section+'">';
+    const start=out.indexOf(marker);
+    assert(start>=0,'Missing digest section '+section);
+    const end=out.indexOf(marker.startsWith('<a ')?'<br>':'</details>',start);
+    assert(end>start);
+    const block=out.slice(start,end);
+    const hits=block.match(/\b[a-f0-9]{64}\b/gi)||[];
+    assert.equal(hits.length,1,'Ambiguous SHA-256 section '+section);
+    out=out.slice(0,start)+block.replace(hits[0],digest)+out.slice(end);
+  }
+  assert(out.includes('ChequePrintPH-Pro-V'+pro+'.exe') && out.includes(proHash));
   assert(out.includes('standard-v'+std+'/ChequePrintPH-Setup-V'+std+'.exe'));
   assert(out.includes('standard-v'+std+'/SHA256.V'+std+'.txt'));
   assert(out.includes('tag/pro-v'+pro) && out.includes('tag/standard-v'+std));

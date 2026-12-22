@@ -23,3 +23,17 @@ for(const initial of [1,2,3]){
   assert.equal(writes,initial===2?0:1);
 }
 console.log('Latest selection and Pro regression tests passed');
+
+import {readFileSync} from 'node:fs';
+import {proDigest,render} from './sync.mjs';
+const hash='a'.repeat(64),proHash='b'.repeat(64);
+assert.equal(proDigest({body:'SHA-256: '+proHash.toUpperCase()}),proHash);
+assert.throws(()=>proDigest({body:''}));
+assert.throws(()=>proDigest({body:'SHA-256: '+hash},proHash));
+for(const path of ['README.md','site/index.html','site/zh/index.html']){
+  const sample=render(readFileSync(path,'utf8'),{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'});
+  assert.deepEqual(sample.match(/\b[a-f0-9]{64}\b/gi),[hash,proHash]);
+  assert(sample.includes('ChequePrintPH-Pro-V2.11.8.exe'));
+  assert(!sample.includes('/download/pro-'));
+  assert(!sample.includes('V2.7.5'));
+}
