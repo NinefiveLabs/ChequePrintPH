@@ -2,3 +2,17 @@
 @media(max-width:1070px){.grid{grid-template-columns:46% 54%;gap:0}.actions{gap:12px;font-size:14px}.btn{padding:14px}.features article{display:block}.icon{margin-bottom:12px}nav{gap:20px}}
 @media(max-width:820px){nav{display:none}.grid,.features,.cards{grid-template-columns:1fr;gap:30px}.grid{padding:48px 0}.shot{margin:0 -2%}.features article{display:flex}.intro{font-size:16px}.features,.block{padding:40px 0}.actions{margin-top:24px;gap:16px}.brand{font-size:19px}.brand img{width:32px}header{height:68px}.lang{padding:4px 12px;font-size:14px}.cards article{padding:24px}footer{font-size:13px;gap:8px}.hero:before{inset:55% 0 0}.tag{letter-spacing:1px}h1{font-size:clamp(36px,9.7vw,55px)}}
 .grid>*{min-width:0}.cards article{min-width:0}@media(max-width:820px){.grid,.cards{grid-template-columns:minmax(0,1fr)}.actions{gap:12px}.actions .btn{padding:13px 12px;gap:6px}}
+
+.cards article{grid-template-columns:minmax(0,1fr);align-content:start}
+.edition-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;max-width:100%}
+.edition-links span{color:#71918c}
+.edition-links button,.digest-panel button{font:inherit;font-weight:650;color:#006c64;background:none;border:0;cursor:pointer;padding:5px 0}
+.edition-links button::after{content:"";display:inline-block;width:7px;height:7px;margin:0 3px 3px 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.edition-links button[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:0}
+.edition-links button:hover{text-decoration:underline}
+.digest-panel{width:100%;min-width:0;background:#ffffffbf;border:1px solid #cddfdc;border-radius:10px;padding:12px 15px}
+.digest-panel code{font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;user-select:all;background:none;margin:0 0 10px;padding:0}
+.digest-panel button{border:1px solid #97bdb6;border-radius:7px;padding:5px 14px;font-size:14px}
+.digest-panel button:hover{background:#e4f3ef}
+.digest-panel span{margin-inline-start:10px;font-size:14px;color:#305756}
+@media(min-width:821px){.cards article>p:nth-child(3){min-height:56px;display:flex;align-items:center}}
