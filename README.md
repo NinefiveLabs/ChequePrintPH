@@ -1,6 +1,6 @@
 <h1 align="center">ChequePrintPH</h1>
 <p align="center"><b>Professional Cheque Printing Software for the Philippines</b><br>菲律宾专业支票套打软件</p>
-<p align="center"><code>Windows</code>　<code>🔵 Standard V1.7.5</code>　<code>🟣 Pro V2.7.3</code>　<code>🟢 Offline</code></p>
+<p align="center"><code>Windows</code>　<code>🔵 Standard V1.7.5</code>　<code>🟣 Pro V2.7.5</code>　<code>🟢 Offline</code></p>
 <p align="center">All Philippine Banks · Precision Printing · Offline Access · Bilingual Interface<br>全菲银行支持 · 精准套打 · 离线使用 · 中英双语</p>
 
 [English website](https://ninefivelabs.github.io/ChequePrintPH/) · [中文官网](https://ninefivelabs.github.io/ChequePrintPH/zh/)
@@ -38,7 +38,7 @@ d6c8f00f77b45a9ed6b102ffa1b67971f4b1f43a5d8bc2daff1e417c9b2e5fcc
 
 <br>
 
-### 🟣 ChequePrintPH Pro · 专业版 `V2.7.3`
+### 🟣 ChequePrintPH Pro · 专业版 `V2.7.5`
 
 Pro includes all Standard features, custom fonts, independent text sizes and prefixes and suffixes to help deter alterations.
 
@@ -50,7 +50,7 @@ Pro includes all Standard features, custom fonts, independent text sizes and pre
 >
 > 请联系发布者获取专业版安装包及对应的 SHA-256 校验值。
 
-[Release notes / 更新日志 →](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.3)
+[Release notes / 更新日志 →](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.5)
 
 <br>
 
@@ -184,7 +184,7 @@ Select **Yes** only if the prompt is for the installer you verified and you inte
 | Edition / 版本 | Version / 版本号 | Release notes / 更新日志 |
 |---|:---:|:---:|
 | 🔵 Standard 标准版 | V1.7.5 | [View / 查看](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/standard-v1.7.5) |
-| 🟣 Pro 专业版 | V2.7.3 | [View / 查看](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.3) |
+| 🟣 Pro 专业版 | V2.7.5 | [View / 查看](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.5) |
 
 [All releases / 全部版本 →](https://github.com/NinefiveLabs/ChequePrintPH/releases)
 
