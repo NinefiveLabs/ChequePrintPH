@@ -33,7 +33,7 @@ assert.throws(()=>proDigest({body:'SHA-256: '+hash},proHash));
 for(const path of ['README.md','site/index.html','site/zh/index.html']){
   const sample=render(readFileSync(path,'utf8'),{std:'1.10.9',pro:'2.11.8',hash,proHash,size:'123 KiB'});
   assert.deepEqual(sample.match(/\b[a-f0-9]{64}\b/gi),[hash,proHash]);
-  assert(sample.includes('ChequePrintPH-Pro-V2.11.8.exe'));
+  assert(sample.includes('ChequePrintPH-Pro-Setup-V2.11.8.exe'));
   assert(!sample.includes('/download/pro-'));
   assert(!sample.includes('V2.7.5'));
 }

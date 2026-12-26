@@ -81,6 +81,26 @@ function stage(list,file){
     if(plan.edition==='standard')ensureStandardLatest(list,state.data.std,releaseApi);
   }
   for(const path of files)writeFileSync(path,render(read(path),state.data));
+  if(process.env.GITHUB_ACTIONS==='true'){
+    const log='CHANGELOG.md';
+    let history=read(log);
+    const entries=[];
+    for(const {keep} of state.plans){
+      const marker='<!-- release '+keep.tag_name+' -->';
+      if(history.includes(marker))continue;
+      const title=keep.tag_name.startsWith('pro-')?'Pro':'Standard';
+      const body=(keep.body||'').replace(/^Pro SHA-256:.*$/gm,'').trim();
+      if(body)entries.push(marker+'\n## '+title+' V'+keep.v+'\n\n'+body);
+    }
+    if(entries.length){
+      const index=history.indexOf('## ');
+      assert(index>0);
+      const start=history.lastIndexOf('<!-- release ',index);
+      const cut=start<0?index:start;
+      writeFileSync(log,history.slice(0,cut)+entries.join('\n\n')+'\n\n'+history.slice(cut));
+      execFileSync('git',['add','--',log]);
+    }
+  }
   writeFileSync(file,JSON.stringify(state));
 }
 function finish(state){
