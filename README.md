@@ -54,11 +54,9 @@ Pro includes all Standard features, custom fonts, independent text sizes and pre
 >
 > **仅限已授权用户下载。** 请使用已获授权的 GitHub 账号登录。
 >
-> **[Request access / 申请访问权限](https://github.com/NinefiveLabs/ChequePrintPH/issues/new?template=pro-access.yml)**
+> Private requests are being set up. Please do not post requests in public issues.
 >
-> Your GitHub username and request will be public. Do not include personal or banking information. If approved, accept the GitHub invitation before downloading.
->
-> GitHub 用户名和申请内容将公开显示，请勿填写个人或银行信息。审核通过后，请先接受 GitHub 邀请，再下载专业版。
+> 私密申请入口准备中，请勿在公开 Issue 中提交申请。
 
 [Release notes / 更新日志 →](https://github.com/NinefiveLabs/ChequePrintPH/releases/tag/pro-v2.7.5)
 
