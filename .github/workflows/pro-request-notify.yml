@@ -1,0 +1,76 @@
+name: Notify owner of new Pro requests
+on:
+  issues:
+    types: [opened]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pro-request-notify.yml']
+permissions:
+  issues: write
+jobs:
+  notify:
+    if: >-
+      github.repository == 'NinefiveLabs/ChequePrintPH' &&
+      (github.event_name == 'push' ||
+       (github.event.issue.title == '[Pro Access] ChequePrintPH Pro' &&
+        github.event.issue.user.type == 'User' && github.event.issue.user.id != 371788851))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency:
+      group: notify-pro-${{ github.event.issue.number || 'test' }}
+      cancel-in-progress: false
+    steps:
+      - name: Check new requests and mention the reviewer once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          title = '[Pro Access] ChequePrintPH Pro'
+          marker = '<!-- chequeprintph-pro-request-notified -->'
+          def matches(action, issue):
+              labels = {label['name'] for label in issue['labels']}
+              return (action == 'opened' and not issue.get('pull_request')
+                      and issue['state'] == 'open' and issue['title'] == title
+                      and issue['user']['type'] == 'User' and issue['user']['id'] != 371788851
+                      and 'Pro Access' in labels and not labels.intersection({'Approved','Access processed'}))
+          def notified(comments):
+              return any(c['user']['login']=='github-actions[bot]' and marker in c['body'] for c in comments)
+
+          sample = dict(title=title, state='open', labels=[dict(name='Pro Access')], user=dict(type='User', id=1))
+          assert matches('opened', sample)
+          for action in ('edited','reopened','labeled','closed'):
+              assert not matches(action, sample)
+          for change in [dict(title='Bug report'), dict(labels=[]), dict(state='closed'),
+                         dict(user=dict(type='User', id=371788851)), dict(user=dict(type='Bot',id=2)),
+                         dict(labels=sample['labels']+[dict(name='Approved')]),
+                         dict(labels=sample['labels']+[dict(name='Access processed')])]:
+              assert not matches('opened', dict(sample, **change))
+          assert notified([dict(user=dict(login='github-actions[bot]'),body=marker)])
+          assert not notified([dict(user=dict(login='someone'),body=marker)])
+          print('14 notification checks passed.')
+          if os.environ['GITHUB_EVENT_NAME'] != 'issues':
+              print('Test only. No comments posted.')
+              raise SystemExit
+          with open(os.environ['GITHUB_EVENT_PATH']) as f:
+              event = json.load(f)
+          issue = event['issue']
+          if not matches(event['action'],issue):
+              raise SystemExit
+          url = 'repos/NinefiveLabs/ChequePrintPH/issues/' + str(int(issue['number']))
+          def get(path):
+              return json.loads(subprocess.check_output(['gh','api',path]))
+          current = get(url)
+          if current['id'] != issue['id'] or not matches('opened',current):
+              raise SystemExit
+          page = 1
+          while True:
+              comments = get(url+'/comments?per_page=100&page='+str(page))
+              if notified(comments):
+                  raise SystemExit
+              if len(comments)<100:
+                  break
+              page += 1
+          message = marker + '\n@NinefiveLabs A new Pro access request is ready for review. / 有新的 Pro 访问申请，请审核。'
+          subprocess.run(['gh','api','--silent','--method','POST',url+'/comments','-f','body='+message],check=True)
+          PY
