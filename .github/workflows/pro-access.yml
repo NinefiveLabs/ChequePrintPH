@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/pro-access.yml', '.github/pro-access.py', '.github/ISSUE_TEMPLATE/pro-access.yml']
   issues:
-    types: [labeled]
+    types: [labeled, unlabeled]
 permissions:
   contents: read
   issues: write
@@ -14,7 +14,7 @@ jobs:
       github.repository == 'NinefiveLabs/ChequePrintPH' &&
       (github.event_name == 'push' ||
        (github.event.label.name == 'Approved' && github.event.sender.id == 371788851 &&
-        github.event.issue.title == '[Pro Access] ChequePrintPH Pro'))
+        (github.event.action == 'unlabeled' || github.event.issue.title == '[Pro Access] ChequePrintPH Pro')))
     runs-on: ubuntu-latest
     timeout-minutes: 4
     concurrency:
@@ -49,13 +49,15 @@ jobs:
           if not isinstance(invitations, list):
               raise SystemExit('Cannot check invitation endpoint')
           print('Invitation listing authorized')
+          api(private, '/collaborators?affiliation=outside&per_page=1')
+          print('Outside collaborator list readable')
           if not repo.get('permissions', {}).get('admin'):
               raise SystemExit('Repository admin role not confirmed')
           print('Account has admin role. Read-only preflight completed. No invitation sent.')
           PY
-      - name: Invite the approved issue author with pull access only
+      - name: Reconcile owner-approved Read invitations and revocations
         if: github.event_name == 'issues'
         env:
           GH_TOKEN: ${{ github.token }}
           PRO_INVITE_TOKEN: ${{ secrets.PRO_INVITE_TOKEN }}
-        run: python3 pro-access.py approve
+        run: python3 pro-access.py reconcile
